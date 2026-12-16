@@ -19,6 +19,25 @@ description: "Progressive-disclosure instructions the agent loads on demand, sha
       foo.md          # bundled files can be nested in subfolders
 ```
 
+### Nested skills
+
+A `SKILL.md` is discovered at any depth up to four folders below the skills folder. A nested skill is named by its path, so the agent loads it with `use_skill("uno/product-profile")`. Folders are never renamed or flattened, so relative links inside a skill's files keep working exactly as packaged.
+
+```
+~/.coder/skills/
+  uno/
+    SKILL.md                # skill "uno"
+    ref.md                  # bundled file of "uno"
+    product-profile/
+      SKILL.md              # skill "uno/product-profile"
+```
+
+A folder that contains its own `SKILL.md` is a separate skill. Its files are not listed as bundled files of the parent. A group folder with no `SKILL.md` of its own is fine and is simply walked through. Hidden folders and `node_modules` are skipped.
+
+<Warning>
+Every discovered skill adds its name and description to the system prompt on every request. A library organized into many nested skills therefore costs more tokens over time. The Skills sidebar shows a warning with the count whenever nested skills are present. If a category only needs one description, use a single index `SKILL.md` that links to sibling `.md` files, which the agent reads on demand with `read_skill_file`.
+</Warning>
+
 ## Built-in skills
 
 Coder ships with a small set of default skills, seeded into `~/.coder/skills/` on first launch:
