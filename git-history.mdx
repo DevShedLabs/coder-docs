@@ -55,14 +55,15 @@ Right-click any commit for:
 | **Create tag here…** | Creates a tag at that commit. Add a message for an annotated tag. |
 | **Copy hash** | Copies the full commit hash |
 | **Cherry-pick onto \<branch\>** | Applies the commit as a new commit on your current branch |
-| **Revert commit** | Adds a commit on your current branch that undoes it |
-| **Merge \<branch\> into \<current\>** | Appears for each other branch on that commit |
+| **Revert commit** | Adds a commit on your current branch that undoes it (non-merge commits) |
+| **Undo merge** | Shown instead of Revert on a merge commit. Resets an unpushed latest merge, otherwise adds a revert commit. See [Trial Merge & Undo](/trial-merge). |
+| **Trial merge \<branch\> into \<current\>…** | Appears for each other branch on that commit. Stages the merge without committing so you can run it first. See [Trial Merge & Undo](/trial-merge). |
 | **Push tag \<name\>** | Pushes that tag to origin |
 | **Delete tag \<name\>** | Deletes the local tag |
 
-Cherry-pick, revert, merge and delete tag ask for confirmation first. A toast confirms success; a failure shows git's own message.
+Cherry-pick, revert, undo merge, trial merge and delete tag ask for confirmation first. A toast confirms success; a failure shows git's own message.
 
-<Warning>If a cherry-pick, revert or merge hits a conflict, Coder aborts it and your branch is left exactly as it was. Resolving conflicts is not done from this tab, so for a conflicting change, run it from the terminal. A working tree with uncommitted changes can also make git refuse the operation.</Warning>
+<Warning>If a cherry-pick, revert or trial merge hits a conflict, Coder aborts it and your branch is left exactly as it was. Resolving conflicts is not done from this tab, so for a conflicting change, run it from the terminal. A working tree with uncommitted changes can also make git refuse the operation.</Warning>
 
 <Note>Delete tag only removes the local tag. To remove a tag from origin, use the [tag manager](/git#tags).</Note>
 

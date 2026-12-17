@@ -69,6 +69,7 @@
 					"git",
 					"git-history",
 					"git-blame",
+					"trial-merge",
 					"workspaces",
 					"tickets",
 					"pr-management"

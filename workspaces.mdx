@@ -43,6 +43,8 @@ When the branch is done, click the ✓ next to the worktree to open the **Finish
 - Choose how to land it: **Merge commit**, **Rebase and fast-forward** (linear history), or **Squash** into one commit.
 - Optionally remove the worktree and delete its branch afterwards (local branch only).
 
+**Trial merge** stages the merge in the main checkout without committing or removing anything, so you can run the result first. See [Trial Merge & Undo](/trial-merge).
+
 Both checkouts must have no uncommitted changes. You can also ask the AI agent to do this — it has a `finish_worktree` tool with status, update and finish actions (it won't remove the worktree it's running in). If a merge or rebase hits conflicts it is aborted and nothing changes — the dialog lists the conflicting files so you can resolve them in the worktree (for example by rebasing there) and try again.
 
 ### From AI chat

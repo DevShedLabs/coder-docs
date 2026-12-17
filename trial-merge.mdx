@@ -1,0 +1,48 @@
+---
+title: Trial Merge & Undo
+description: "Merge a branch or pull request into your working tree without committing, run the result, then commit it or abort. Undo a merge you already committed."
+---
+
+A normal merge commits straight away, so you only find out it's broken afterwards. A **trial merge** stages the merge but does **not** commit it. Your files hold the merged result, so you can run the app and the tests. If it looks good, commit it. If not, abort and everything goes back exactly as it was.
+
+## Start a trial merge
+
+Three places start one:
+
+- **Git History**: right-click a commit that has another branch's badge and choose **Trial merge \<branch\> into \<current\>…**. See [Git History](/git-history).
+- **Pull requests**: open a PR in the review panel and click **Try locally**. Coder fetches the PR (forks included) and merges it into your current branch. GitHub repos only. See [PR Management](/pr-management).
+- **Finish worktree**: click **Trial merge** to stage the worktree's branch in the main checkout. Nothing is removed. After you commit, open Finish again to clean up. See [Workspaces & Worktrees](/workspaces).
+
+Your working tree must have no uncommitted changes first. Aborting a merge can't safely rebuild unsaved work, so Coder refuses to start otherwise.
+
+If the merge conflicts, Coder aborts it straight away, lists the conflicting files, and leaves your branch untouched. Resolving conflicts is not done from these buttons.
+
+## The banner
+
+While a trial merge is staged, a yellow banner shows in the Git panel and the History tab:
+
+- **Commit merge** creates the merge commit.
+- **Abort** discards the merge and restores your files.
+
+The banner reads git's own merge state, so it survives a reload, and it also appears for a merge you started in the terminal. If that merge has unresolved conflicts, **Commit merge** stays disabled until you resolve them.
+
+## Undo a merge
+
+After **Commit merge**, a toast offers **Undo merge** for 20 seconds. Later, right-click any merge commit in Git History and choose **Undo merge**. It needs a clean working tree, and it works two ways:
+
+| Situation | What happens |
+| --- | --- |
+| The merge is still your latest commit and no remote branch has it | The branch moves back to where it was before the merge. No trace is left. The merge stays recoverable from the reflog. |
+| Anything else (more commits on top, or already pushed) | A revert commit is added. History is kept, which is safe for shared branches. |
+
+<Warning>After a revert, merging the same branch again brings nothing in, because git thinks it's already merged. Revert the revert commit first.</Warning>
+
+## Merged a PR on GitHub?
+
+Coder can't undo a merge that GitHub did. After you click **Merge** in the review panel, it links to the PR, where GitHub's own **Revert** button is. Use **Try locally** first to avoid needing it.
+
+## Related
+
+- [Git History](/git-history)
+- [PR Management](/pr-management)
+- [Workspaces & Worktrees](/workspaces)
