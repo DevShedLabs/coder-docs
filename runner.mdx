@@ -24,8 +24,8 @@ The runner is the tool that executes the command.
 
 | Runner | What it does |
 |---|---|
-| **php**, **node**, **python** | Interpreters. The command holds just the script and arguments: runner `php` with command `php/test.php` runs `php php/test.php`. A command that already starts with the interpreter (`php -S localhost:8000`) is left as is. Python runs as `python3`. |
-| **npm**, **pnpm**, **yarn**, **bun**, **composer**, **go**, **cargo**, **make** | Tools. The command is the full command line, such as `npm run build`. |
+| **php**, **node**, **python**, **java**, **escript** | Interpreters. The command holds just the script and arguments: runner `php` with command `php/test.php` runs `php php/test.php`. A command that already starts with the interpreter (`php -S localhost:8000`) is left as is. Python runs as `python3`. |
+| **npm**, **pnpm**, **yarn**, **bun**, **composer**, **go**, **cargo**, **gradle**, **maven**, **rebar3**, **make** | Tools. The command is the full command line, such as `npm run build`. |
 | **Custom** | Any shell command. |
 
 Picking a runner fills in a sensible command for that row, unless you've already edited it. The window shows the final line under each row (**Runs: …**) so you can see exactly what will be typed.
@@ -39,7 +39,14 @@ Picking a runner fills in a sensible command for that row, unless you've already
 | `Cargo.toml` | `cargo run`, `cargo test`, `cargo build` |
 | `go.mod` | `go run .`, `go test ./...`, `go build ./...` |
 | `pytest.ini` or `pyproject.toml` | `python3 -m pytest` |
+| `build.gradle(.kts)` or `settings.gradle(.kts)` | `./gradlew run`, `test`, `build` (plain `gradle` if there is no wrapper) |
+| `pom.xml` | `mvn test`, `mvn package` (or `./mvnw`). No Run suggestion, since Maven has no standard run goal. |
+| `rebar.config` | `rebar3 shell`, `rebar3 eunit`, `rebar3 compile` |
 | `Makefile` | `make run`, `make test`, `make build` for targets that exist |
+
+## Running from a subfolder
+
+Commands run in the project root. If your code lives in a subfolder (for example a `java/` folder inside a folder of language experiments), fill in the row's **Folder** field, relative to the project root. Coder runs the command as `(cd 'java' && …)`, in a subshell, so the shared Runner terminal stays in the project root and the other buttons are unaffected. Folders outside the project (absolute paths or `..`) are ignored. Detection only looks at the project root, so set the folder yourself for nested projects.
 
 ## Where the output goes
 

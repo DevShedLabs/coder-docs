@@ -9,11 +9,35 @@ description: "Syntax highlighting and language server setup for assembly (NASM, 
 |---|---|
 | [asm-lsp](https://github.com/bergercookie/asm-lsp) | `brew install asm-lsp` or `cargo install asm-lsp` |
 
-asm-lsp provides hover documentation for instructions, registers and directives, completion, and diagnostics. It covers x86/x86-64, ARM and RISC-V, and the NASM, GAS and Go assembler flavours. Add an `.asm-lsp.toml` file in your project root to choose the assembler and instruction sets.
+asm-lsp provides hover documentation for instructions, registers and directives, completion, and diagnostics. It covers x86/x86-64, ARM and RISC-V, and the NASM, GAS and Go assembler flavours. 
+### Configuring for your project
+
+By default asm-lsp checks each saved file by assembling it with your machine's default compiler. On an Apple Silicon Mac that assembles as ARM64, so x86 code shows false errors such as "unrecognized instruction mnemonic" and "unknown directive". To fix it, put a `.asm-lsp.toml` in the **project root** (the folder you opened in Coder, not a subfolder):
+
+```toml
+[default_config]
+version = "0.10.0"
+assembler = "gas"          # or "nasm", "masm", "go"
+instruction_set = "x86/x86-64"   # or "arm", "arm64", "riscv"...
+
+[default_config.opts]
+diagnostics = true
+default_diagnostics = false   # don't guess a compile command
+```
+
+The options table must be `[default_config.opts]`. A top-level `[opts]` table (as shown in some examples) is silently ignored. Reload the window after changing the file. To get real assembler diagnostics for a different architecture, set `compiler = "clang"` under `[default_config.opts]` and add a `compile_flags.txt` such as `-arch x86_64`.
 
 Coder includes its own syntax highlighting for `.asm`, `.s`, `.S`, `.nasm` and `.masm` files: comments, labels, directives, registers, immediates and common mnemonics across x86, ARM and RISC-V. `.inc` files are deliberately **not** treated as assembly (too ambiguous with PHP and C includes).
 
 Not installed? Coder shows a "No language server found" notice with a **Set up languages** button, or use **Help → Language Setup…**.
+
+## Debugger
+
+| Adapter | Install | Notes |
+|---|---|---|
+| [lldb-dap](https://lldb.llvm.org/) | Ships with Xcode Command Line Tools (`xcode-select --install`), or `brew install llvm` | Pick **Assembly** in the Debugger's runtime list and point **Program** at a binary you've already built with debug info (`nasm -g`, `as -g` or `clang -g`). Coder does not assemble or link it for you. |
+
+See [Debugger](/debugger) for the debugger UI itself.
 
 ## Tested on
 

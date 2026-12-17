@@ -16,6 +16,14 @@ Coder includes its own syntax highlighting for `.erl`, `.hrl` and `.escript` fil
 
 Not installed? Coder shows a "No language server found" notice with a **Set up languages** button, or use **Help → Language Setup…**.
 
+## Run, test and build
+
+The runner bar detects `rebar.config` projects (`rebar3 shell` / `eunit` / `compile`). For a single file, pick the **escript** runner. See [Runner](/runner).
+
+## Debugger
+
+The debugger doesn't support Erlang yet. The only Erlang debug adapter (`els_dap`) belongs to `erlang_ls`, which is archived upstream.
+
 ## Tested on
 
 Not yet tested live. macOS (Homebrew) is the documented path; Windows and Linux are best-effort.
