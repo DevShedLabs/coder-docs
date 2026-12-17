@@ -1,0 +1,21 @@
+---
+title: Erlang
+description: "Syntax highlighting and language server setup for Erlang in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [ELP (Erlang Language Platform)](https://whatsapp.github.io/erlang-language-platform/) (preferred) | `brew install erlang-language-platform` |
+| [erlang_ls](https://erlang-ls.github.io/) (fallback, used only if `elp` isn't found) | `brew install erlang_ls` |
+
+You also need Erlang/OTP itself (`brew install erlang`). ELP works best with a rebar3 or standard OTP project layout.
+
+Coder includes its own syntax highlighting for `.erl`, `.hrl` and `.escript` files, including `-module`/`-spec` attributes, `?MACROS`, variables vs. atoms, and `io:format` control sequences.
+
+Not installed? Coder shows a "No language server found" notice with a **Set up languages** button, or use **Help → Language Setup…**.
+
+## Tested on
+
+Not yet tested live. macOS (Homebrew) is the documented path; Windows and Linux are best-effort.

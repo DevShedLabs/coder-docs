@@ -1,0 +1,20 @@
+---
+title: Assembly
+description: "Syntax highlighting and language server setup for assembly (NASM, GAS, Go asm) in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [asm-lsp](https://github.com/bergercookie/asm-lsp) | `brew install asm-lsp` or `cargo install asm-lsp` |
+
+asm-lsp provides hover documentation for instructions, registers and directives, completion, and diagnostics. It covers x86/x86-64, ARM and RISC-V, and the NASM, GAS and Go assembler flavours. Add an `.asm-lsp.toml` file in your project root to choose the assembler and instruction sets.
+
+Coder includes its own syntax highlighting for `.asm`, `.s`, `.S`, `.nasm` and `.masm` files: comments, labels, directives, registers, immediates and common mnemonics across x86, ARM and RISC-V. `.inc` files are deliberately **not** treated as assembly (too ambiguous with PHP and C includes).
+
+Not installed? Coder shows a "No language server found" notice with a **Set up languages** button, or use **Help → Language Setup…**.
+
+## Tested on
+
+Not yet tested live. macOS (Homebrew) is the documented path; Windows and Linux are best-effort.

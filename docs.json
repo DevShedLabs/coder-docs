@@ -56,7 +56,10 @@
 							"languages/python",
 							"languages/swift",
 							"languages/cpp",
-							"languages/ruby"
+							"languages/ruby",
+							"languages/java",
+							"languages/erlang",
+							"languages/assembly"
 						]
 					},
 					"debugger",

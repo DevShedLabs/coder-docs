@@ -1,0 +1,22 @@
+---
+title: Java
+description: "Language server setup for Java in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [jdtls](https://github.com/eclipse-jdtls/eclipse.jdt.ls) (Eclipse JDT Language Server) | `brew install jdtls` |
+
+jdtls needs a **JDK 21 or newer** on `PATH` to run (`brew install openjdk`). It can still analyse projects that target older Java versions.
+
+The first time you open a project jdtls indexes it and resolves Maven or Gradle dependencies, so diagnostics and completions can take a while to appear. Later opens are much faster.
+
+Syntax highlighting for `.java` files is built in and works without the server.
+
+Not installed? Coder shows a "No language server found" notice with a **Set up languages** button, or use **Help → Language Setup…**.
+
+## Tested on
+
+Not yet tested live. macOS (Homebrew) is the documented path; Windows and Linux are best-effort.
