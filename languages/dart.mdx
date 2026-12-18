@@ -11,9 +11,20 @@ description: "Language server setup for Dart and Flutter in Coder."
 
 Newer Homebrew refuses formulae from third-party taps until you trust them, so the `brew trust` step is required for Google's official Dart tap. There is no separate server to install. Coder starts `dart language-server` from the SDK.
 
+## Packages
+
+Run `dart pub get` once in a plain Dart project (`flutter pub get` for Flutter) so imports resolve. Without it they show as unresolved.
+
 ## Flutter
 
-Flutter bundles its own `dart`. Make sure `<flutter>/bin` is on your `PATH`, and run `flutter pub get` once in the project so packages resolve. Without it, imports show as unresolved.
+The Dart SDK does not include the `flutter` command. For a Flutter project, install Flutter too:
+
+```bash
+brew install --cask flutter
+flutter pub get
+```
+
+Flutter bundles its own `dart`. If you installed the Dart SDK separately and see version mismatch errors, `brew uninstall dart` leaves you with Flutter's copy. If you installed Flutter another way, make sure `<flutter>/bin` is on your `PATH`.
 
 ## Runner
 
