@@ -31,7 +31,8 @@ description: "Status, stage/unstage, commit, push/pull/fetch, branch management,
 - **Create branch** "+ New branch…" in the switcher creates and checks out in one step
 - **Delete branch** trash icon per local branch (hidden on the current branch, no deleting the branch you're on) with a two-click confirm
 - **Open on web** button next to the branch name opens the repo's page (GitHub, GitLab, or any host) in your default browser, resolved from your actual git remote, no more finding it manually
-- **Branch + ahead/behind** always visible in the panel header and status bar
+- **Branch + ahead/behind** shown in the panel and status bar, even with the sidebar closed
+- **Unpushed commits** see [Unpushed Commits](#unpushed-commits)
 - **Dirty count badge** uncommitted file count shown right on the Git activity-bar icon, so you don't need the panel open to see there's something to commit
 - Uses your system git, inherits your existing config, SSH keys, and credential helpers
 - Create new PR's right from the interface
@@ -46,6 +47,18 @@ __Auto Upstream detection__
 
 ![Create PR](media/create-pr.jpg)
 
+
+## Unpushed Commits
+
+Agents can commit but never push, so Coder shows what is still waiting across every repo and worktree in the workspace.
+
+- **Status bar** `↑n` next to the branch counts the active repo's unpushed commits. A second `↑n` after `+N repos` counts the rest
+- **Click a count** to list each repo with its branch. **Push** one, or **Push all**, which pushes one at a time and shows any failure under its repo. Click a repo name to open it in the Git panel
+- **Publish** appears instead of Push for a branch that has never been pushed. Its count is the commits that are on no remote
+- **Git icon** gets a small `↑` when anything is unpushed
+- **Repo switcher** shows `↑n` beside each repo
+
+Only the branch currently checked out in each repo or worktree is counted. Repos with no remote are not listed.
 
 ## Tags
 
