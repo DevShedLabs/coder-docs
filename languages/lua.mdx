@@ -1,0 +1,31 @@
+---
+title: Lua
+description: "Language server setup for Lua in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [lua-language-server](https://luals.github.io/) (LuaLS) | `brew install lua-language-server` |
+
+## Project settings
+
+LuaLS reads a `.luarc.json` in the project root. Set the runtime and any extra globals there, otherwise code written for an embedding host shows false "undefined global" warnings:
+
+```json
+{
+  "runtime.version": "LuaJIT",
+  "diagnostics.globals": ["vim"]
+}
+```
+
+Use `LuaJIT` for Neovim configs, `Lua 5.4` for plain scripts.
+
+## Runner
+
+Run a file from the Runner bar with the `lua` preset (for example `main.lua`).
+
+## Tested on
+
+Not yet tested on a live install.

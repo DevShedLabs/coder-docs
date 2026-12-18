@@ -59,7 +59,10 @@
 							"languages/ruby",
 							"languages/java",
 							"languages/erlang",
-							"languages/assembly"
+							"languages/assembly",
+							"languages/shell",
+							"languages/lua",
+							"languages/dart"
 						]
 					},
 					"debugger",

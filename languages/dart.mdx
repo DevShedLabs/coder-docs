@@ -1,0 +1,31 @@
+---
+title: Dart
+description: "Language server setup for Dart and Flutter in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| `dart language-server` (built into the Dart SDK) | `brew tap dart-lang/dart && brew trust --formula dart-lang/dart/dart && brew install dart` |
+
+Newer Homebrew refuses formulae from third-party taps until you trust them, so the `brew trust` step is required for Google's official Dart tap. There is no separate server to install. Coder starts `dart language-server` from the SDK.
+
+## Flutter
+
+Flutter bundles its own `dart`. Make sure `<flutter>/bin` is on your `PATH`, and run `flutter pub get` once in the project so packages resolve. Without it, imports show as unresolved.
+
+## Runner
+
+Coder detects a `pubspec.yaml` and suggests:
+
+| Project | Run | Test | Build |
+|---|---|---|---|
+| Dart package | `dart run` | `dart test` | `dart compile exe bin/main.dart` |
+| Flutter app | `flutter run` | `flutter test` | `flutter build` |
+
+Flutter is chosen when `pubspec.yaml` has a `flutter:` dependency. Adjust the build command (for example `flutter build apk`) in the Config modal.
+
+## Tested on
+
+Not yet tested on a live install.

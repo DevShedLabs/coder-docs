@@ -1,0 +1,27 @@
+---
+title: Shell
+description: "Language server setup for bash, sh and zsh scripts in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [bash-language-server](https://github.com/bash-lsp/bash-language-server) | `npm install -g bash-language-server` (needs Node.js) |
+
+Hover docs, completion, go-to-definition and symbols work for `.sh`, `.bash` and `.zsh` files.
+
+For lint diagnostics, also install [ShellCheck](https://www.shellcheck.net/) (`brew install shellcheck`). bash-language-server runs it automatically when it is on your `PATH`. Without it you still get completion and navigation, just no lint warnings.
+
+## Notes
+
+- Highlighting is Monaco's built-in shell grammar. Files with no extension (`.zshrc`, `Dockerfile`-style scripts) open as plain text for now.
+- bash-language-server targets bash. zsh-only syntax can produce false warnings.
+
+## Runner
+
+Run a script from the Runner bar with the `bash` preset (for example `script.sh`).
+
+## Tested on
+
+Not yet tested on a live install.
