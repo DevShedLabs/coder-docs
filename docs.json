@@ -64,7 +64,9 @@
 							"languages/lua",
 							"languages/dart",
 							"languages/kotlin",
-							"languages/elixir"
+							"languages/elixir",
+							"languages/svelte",
+							"languages/astro"
 						]
 					},
 					"debugger",

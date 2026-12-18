@@ -1,0 +1,22 @@
+---
+title: Astro
+description: "Language server setup for Astro in Coder."
+---
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [@astrojs/language-server](https://github.com/withastro/language-tools) | `npm install -g @astrojs/language-server` (needs Node.js) |
+
+Run `npm install` in your project so imports and types resolve.
+
+The server needs TypeScript. Coder uses the project's `node_modules/typescript` (below version 7), otherwise the copy bundled with Coder.
+
+## Running
+
+Astro projects run through their `package.json` scripts, which the Runner bar detects.
+
+## Tested on
+
+Not yet tested on a live install.
