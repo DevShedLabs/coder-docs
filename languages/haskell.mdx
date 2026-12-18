@@ -1,0 +1,36 @@
+---
+title: Haskell
+description: "Language server setup for Haskell in Coder."
+---
+
+## Prerequisite
+
+[GHCup](https://www.haskell.org/ghcup/), which installs GHC, Cabal, Stack and the language server:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh
+```
+
+Let the installer add `~/.ghcup/bin` to your `PATH`, then restart Coder.
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [haskell-language-server](https://haskell-language-server.readthedocs.io/) | `ghcup install hls` |
+
+Coder starts `haskell-language-server-wrapper`, which picks the server build matching your project's GHC.
+
+Open a Cabal or Stack project and build it once. The first open of a large project is slow.
+
+## Runner
+
+Coder detects `stack.yaml` and suggests `stack run`, `stack test` and `stack build`. Otherwise a `.cabal` or `cabal.project` file gives the matching `cabal` commands. Use the `runghc` preset to run a single script such as `Main.hs`.
+
+## Notes
+
+Literate Haskell (`.lhs`) files open as plain text.
+
+## Tested on
+
+Not yet tested on a live install.
