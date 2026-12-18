@@ -1,0 +1,52 @@
+---
+title: Kotlin
+description: "Language server setup for Kotlin in Coder."
+---
+
+## Prerequisite
+
+A JDK for your project (`brew install openjdk`).
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp) (JetBrains, preferred) | `brew install --cask kotlin-lsp` |
+| [kotlin-language-server](https://github.com/fwcd/kotlin-language-server) (fallback) | `brew install kotlin-language-server` |
+
+kotlin-lsp is still in alpha. Coder uses the fallback only when `kotlin-lsp` isn't found.
+
+### macOS: "Apple could not verify intellij-server"
+
+macOS may block `kotlin-lsp` the first time it starts. `intellij-server` is the program inside it. The release we tested was signed by JetBrains but did not pass Apple's notarization check.
+
+1. Click **Done** on the warning. Don't choose **Move to Trash**.
+2. If you trust the download, remove the quarantine flag from this one install:
+
+```bash
+xattr -dr com.apple.quarantine "$(brew --caskroom)/kotlin-lsp"
+```
+
+3. Restart Coder.
+
+A `brew upgrade` can bring the warning back. If you would rather not override it, use the fallback server:
+
+```bash
+brew uninstall --cask kotlin-lsp
+brew install kotlin-language-server
+```
+
+Open a Gradle or Maven project for full support. The first open is slow while dependencies resolve.
+
+## Running code
+
+The language server does not include the Kotlin compiler. Gradle and Maven projects are detected by the Runner bar. To compile single files yourself, install the compiler:
+
+```bash
+brew install kotlin
+kotlinc Main.kt -include-runtime -d main.jar && java -jar main.jar
+```
+
+## Tested on
+
+Not yet tested on a live install.

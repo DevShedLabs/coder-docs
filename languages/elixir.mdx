@@ -1,0 +1,31 @@
+---
+title: Elixir
+description: "Language server setup for Elixir in Coder."
+---
+
+## Prerequisite
+
+Elixir (`brew install elixir`, which also installs Erlang).
+
+## Language server
+
+| Server | Install |
+|---|---|
+| [Expert](https://expert-lsp.org) (official, preferred) | `brew install expert` |
+| [elixir-ls](https://github.com/elixir-lsp/elixir-ls) (fallback) | `brew install elixir-ls` |
+
+Coder uses elixir-ls only when `expert` isn't found.
+
+Run `mix deps.get` once in your project so dependencies resolve.
+
+## Runner
+
+Coder detects `mix.exs` and suggests `mix run --no-halt`, `mix test` and `mix compile`. Use the `elixir` preset to run a single script such as `main.exs`.
+
+## Notes
+
+`.heex` and `.eex` templates open as plain text for now.
+
+## Tested on
+
+Not yet tested on a live install.
